@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DM Party: alquiler de mobiliario y decoración con globos para tus fiestas. Decorando momentos.">
+  <title>DM Party | Decorando Momentos</title>
+  
+  <!-- Tipografías profesionales (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+.logo-circular {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center;
+    border: 2px solid #D6A64F;
+    display: block;
+}
+  <style>
+    :root {
+      --magenta: #D92672;
+      --magenta-dark: #B31B5B;
+      --pink-soft: #FCE7F3;
+      --pink-tint: #FFF5F9;
+      --gold: #D4A338;
+      --gold-light: #F3E5AB;
+      --plum: #4A1942;
+      --ink: #2A1626;
+      --muted: #6E5669;
+      --bg: #FFFBFD;
+      --white: #FFFFFF;
+      --border: #F2D8E6;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .brand-name {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+
+    .topline {
+      background: var(--plum);
+      color: var(--white);
+      text-align: center;
+      padding: 8px 16px;
+      font-size: 0.84rem;
+      font-weight: 500;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 251, 253, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      max-width: 1180px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 24px;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--plum);
+      font-size: 1.35rem;
+    }
+
+    .brand img {
+      width: 52px;
+      height: 52px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      background: var(--pink-soft);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+
+    nav a { transition: color 0.2s; }
+    nav a:hover { color: var(--magenta); }
+
+    .btn {
+      border: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      background: var(--magenta);
+      color: var(--white);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      width: 100%;
+    }
+
+    .btn:hover { background: var(--magenta-dark); transform: translateY(-1px); }
+    .btn.outline { background: var(--white); color: var(--plum); border: 1.5px solid var(--border); width: auto; }
+    .btn.outline:hover { border-color: var(--magenta); color: var(--magenta); background: var(--pink-tint); }
+    .btn.gold { background: var(--gold); color: #241705; width: auto; }
+    .btn.gold:hover { background: #c2922b; }
+
+    .menu { display: none; background: none; border: 0; font-size: 1.6rem; color: var(--plum); cursor: pointer; }
+
+    .hero {
+      padding: 56px 24px 68px;
+      background: linear-gradient(180deg, var(--pink-tint) 0%, var(--bg) 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      max-width: 1180px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 6px;
+      background: var(--pink-soft);
+      color: var(--magenta-dark);
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      border: 1px solid #f7cde2;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+      line-height: 1.08;
+      margin: 18px 0;
+      color: var(--plum);
+    }
+
+    h1 span { color: var(--magenta); font-style: italic; }
+
+    .hero p { font-size: 1.06rem; color: var(--muted); max-width: 520px; margin: 0 0 28px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .hero-media {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 4px solid var(--white);
+      box-shadow: 0 20px 45px rgba(74, 25, 66, 0.12);
+      background: var(--pink-soft);
+      aspect-ratio: 4 / 3;
+    }
+
+    .hero-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .hero-badge {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 10px 16px;
+      border-radius: 12px;
+      border-left: 4px solid var(--gold);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .hero-badge strong { display: block; font-size: 0.9rem; color: var(--plum); }
+    .hero-badge span { font-size: 0.8rem; color: var(--muted); }
+
+    .section { padding: 76px 24px; }
+    .wrap { max-width: 1180px; margin: auto; }
+    .section-head { text-align: center; max-width: 680px; margin: 0 auto 42px; }
+    .kicker { color: var(--magenta); font-size: 0.8rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; }
+
+    h2 { font-size: clamp(1.9rem, 3.5vw, 2.7rem); color: var(--plum); margin: 8px 0 12px; line-height: 1.15; }
+    .section-head p { color: var(--muted); margin: 0; }
+
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .feature {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .feature:hover { border-color: var(--gold); box-shadow: 0 12px 28px rgba(74, 25, 66, 0.06); }
+
+    .feature .emoji { font-size: 2.2rem; margin-bottom: 14px; display: inline-block; }
+
+    .feature h3 { margin: 0 0 8px; color: var(--plum); font-size: 1.25rem; }
+    .feature p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+    .filters { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 30px; }
+    .filter {
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--plum);
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter.active, .filter:hover { background: var(--plum); color: var(--white); border-color: var(--plum); }
+
+    .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .photo {
+      position: relative;
+      margin: 0;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--pink-soft);
+      aspect-ratio: 4 / 5;
+      border: 1px solid var(--border);
+    }
+    .photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
+    .photo:hover img { transform: scale(1.04); }
+    .photo figcaption {
+      position: absolute;
+      inset: auto 0 0;
+      padding: 36px 14px 14px;
+      color: var(--white);
+      font-weight: 600;
+      font-size: 0.92rem;
+      background: linear-gradient(transparent, rgba(42, 22, 38, 0.85));
+    }
+    .photo .tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--plum);
+      padding: 5px 11px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .rental { background: var(--plum); color: var(--white); }
+    .rental h2 { color: var(--white); }
+    .rental-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+    .rental-media { border-radius: 16px; overflow: hidden; border: 3px solid rgba(255, 255, 255, 0.15); background: #361030; aspect-ratio: 16 / 10; }
+    .rental-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .rental-list { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 24px 0 28px; }
+    .rental-item { padding: 16px; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 12px; background: rgba(255, 255, 255, 0.05); }
+    .rental-item b { display: block; margin-bottom: 3px; color: var(--gold-light); font-size: 0.96rem; }
+    .rental-item small { color: #ebd7e7; font-size: 0.84rem; }
+
+    .promo-area { background: var(--pink-tint); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .promo-tools {
+      display: none;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin: 0 auto 30px;
+      max-width: 820px;
+      box-shadow: 0 10px 25px rgba(74, 25, 66, 0.05);
+    }
+    .promo-tools.show { display: block; }
+    .promo-tools h3 { margin-top: 0; color: var(--plum); }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 0.85rem; font-weight: 600; color: var(--plum); }
+    .field input, .field textarea, .field select {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 12px;
+      background: var(--white);
+      color: var(--ink);
+    }
+    .field input:focus, .field textarea:focus, .field select:focus { outline: 2px solid var(--magenta); border-color: transparent; }
+    .field textarea { min-height: 88px; resize: vertical; }
+
+    .promo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .promo-card { background: var(--white); border-radius: 16px; overflow: hidden; border: 1px solid var(--border); display: flex; flex-direction: column; }
+    .promo-card img { width: 100%; height: 190px; object-fit: cover; background: var(--pink-soft); }
+    .promo-body { padding: 20px; flex: 1; display: flex; flex-direction: column; }
+    .promo-body .discount { color: var(--magenta); font-weight: 700; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.8px; }
+    .promo-body h3 { color: var(--plum); margin: 6px 0 8px; font-size: 1.25rem; }
+    .promo-body p { color: var(--muted); font-size: 0.92rem; margin: 0 0 12px; flex: 1; }
+
+    .promo-empty {
+      text-align: center;
+      padding: 36px 20px;
+      border: 1.5px dashed #e2bfd3;
+      border-radius: 16px;
+      color: var(--muted);
+      background: var(--white);
+    }
+
+    .admin-row { display: flex; justify-content: center; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
+
+    .reserve-section { background: var(--white); border-bottom: 1px solid var(--border); }
+    .reserve-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: start; }
+    .reserve-info h2 { font-size: clamp(2.2rem, 3.8vw, 3.2rem); color: var(--plum); margin: 14px 0 18px; }
+    .reserve-info p { color: var(--muted); margin-bottom: 24px; font-size: 1.02rem; }
+
+    .reserve-features { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 14px; }
+    .reserve-features li { display: flex; align-items: center; gap: 12px; color: var(--plum); font-weight: 600; font-size: 0.96rem; }
+    .reserve-features span { width: 26px; height: 26px; border-radius: 50%; background: var(--pink-soft); color: var(--magenta); display: grid; place-items: center; font-size: 0.8rem; }
+
+    .reserve-form-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: 0 15px 35px rgba(74, 25, 66, 0.05);
+    }
+    .reserve-form-card h3 { margin-top: 0; color: var(--plum); font-size: 1.6rem; margin-bottom: 6px; }
+    .reserve-form-card > p { color: var(--muted); font-size: 0.9rem; margin-bottom: 24px; }
+
+    .contact { background: var(--plum); color: var(--white); text-align: center; }
+    .contact h2 { color: var(--white); }
+    .contact p { color: #ebd7e7; max-width: 540px; margin: 0 auto; }
+    .contact-cards { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin: 30px 0; }
+    .contact-card { border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.06); padding: 18px 26px; border-radius: 14px; min-width: 210px; transition: border-color 0.2s; }
+    .contact-card:hover { border-color: var(--gold); }
+    .contact-card b { color: var(--gold-light); display: block; margin-bottom: 4px; }
+
+    footer { background: #290c24; color: #d6bdd1; padding: 32px 24px; text-align: center; font-size: 0.86rem; }
+    footer strong { color: var(--white); font-family: 'Fraunces', serif; font-size: 1rem; }
+    .admin-link { background: none; border: 0; color: #b596af; text-decoration: underline; cursor: pointer; font-size: 0.8rem; margin-top: 10px; }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--plum);
+      color: var(--white);
+      padding: 12px 20px;
+      border-radius: 10px;
+      border: 1px solid var(--gold);
+      z-index: 80;
+      display: none;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      font-size: 0.9rem;
+    }
+
+    .img-fallback {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      width: 100%;
+      height: 100%;
+      background: var(--pink-soft);
+      color: var(--plum);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid, .reserve-grid { grid-template-columns: 1fr; gap: 32px; }
+      .gallery { grid-template-columns: repeat(3, 1fr); }
+      .rental-grid { grid-template-columns: 1fr; }
+      .promo-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 680px) {
+      .menu { display: block; }
+      nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--white);
+        padding: 18px 24px;
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+      }
+      nav.open { display: flex; }
+      .nav > .btn { display: none; }
+      .section { padding: 56px 18px; }
+      .features { grid-template-columns: 1fr; }
+      .gallery { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .promo-grid { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .rental-list { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topline">DM Party · Decorando Momentos · Alquiler de mobiliario y decoración para fiestas</div>
+
+  <header>
+    <div class="nav">
+      <!-- Logo real de DM Party (Usa img/decoracion-17.jpg o decoracion-18.jpg según prefieras como logotipo) -->
+      <a class="brand" href="#inicio">
+        <img src="logocolores.jpg" alt="Logotipo DM Party Decorando Momentos en tonos pasteles con globos" onerror="this.src='https://placehold.co/100x100/FCE7F3/4A1942?text=DM'">
+        <span class="brand-name">DM Party</span>
+      </a>
+      <button class="menu" id="menuBtn" aria-label="Abrir menú">☰</button>
+      <nav id="navLinks">
+        <a href="#inicio">Inicio</a>
+        <a href="#galeria">Decoraciones</a>
+        <a href="#alquiler">Mobiliario</a>
+        <a href="#promos">Promociones</a>
+        <a href="#reservar">Reserva tu idea</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <a class="btn" style="width: auto;" href="https://wa.me/50764613202?text=Hola%20DM%20Party%2C%20quiero%20cotizar%20una%20decoraci%C3%B3n" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="inicio">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">Decoraciones · Mobiliario · Eventos</span>
+          <h1>Tu fiesta merece <span>brillar a lo grande</span></h1>
+          <p>En DM Party hacemos realidad celebraciones llenas de color y buen gusto. Alquilamos mobiliario y diseñamos decoraciones con globos para que cada momento sea inolvidable.</p>
+          <div class="hero-actions">
+            <a class="btn" style="width: auto;" href="#galeria">Ver decoraciones</a>
+            <a class="btn outline" href="#reservar">Reserva tu idea</a>
+          </div>
+        </div>
+        <div class="hero-media">
+          <!-- Banner horizontal panorámico DM Party -->
+          <img src="avatarlori.jpg">>
+          <div class="hero-badge">
+            <strong>Decorando Momentos</strong>
+            <span>Montajes personalizados para todo tipo de evento</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Servicios -->
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Bienvenidos a DM Party</span>
+          <h2>Decorando momentos especiales</h2>
+          <p>Convertimos tus ideas en celebraciones llenas de detalles únicos. Cuéntanos qué estás imaginando y preparemos algo especial para tu fecha.</p>
+        </div>
+        <div class="features">
+          <article class="feature">
+            <div class="emoji">🎈</div>
+            <h3>Decoración con globos</h3>
+            <p>Arcos orgánicos, fondos temáticos y combinaciones de colores a la medida de cada celebración.</p>
+          </article>
+          <article class="feature">
+            <div class="emoji">🪑</div>
+            <h3>Alquiler de mobiliario</h3>
+            <p>Cilindros, paneles, mesas y estructuras decorativas para vestir el espacio principal de tu evento.</p>
+          </article>
+          <article class="feature">
+            <div class="emoji">💫</div>
+            <h3>Asesoría personalizada</h3>
+            <p>Te acompañamos para organizar las ideas y elegir los detalles que mejor combinen con tu temática.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Galería con tus 12 decoraciones reales -->
+    <section class="section" id="galeria" style="background: var(--white); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Portafolio</span>
+          <h2>Nuestras decoraciones</h2>
+          <p>Inspírate con algunos montajes realizados por DM Party. Cada diseño puede adaptarse a tu temática y paleta de colores.</p>
+        </div>
+        <div class="filters" id="filters">
+          <button class="filter active" data-filter="all">Todas</button>
+          <button class="filter" data-filter="infantil">Infantiles</button>
+          <button class="filter" data-filter="arcos">Arcos y fondos</button>
+          <button class="filter" data-filter="especial">Diseños especiales</button>
+        </div>
+        <div class="gallery" id="gallery">
+          <figure class="photo" data-category="arcos">
+            <img src="bautizo.jpg" alt="Decoración de bautizo">
+            <span class="tag">Arcos y fondos</span>
+            <figcaption>Celebraciones llenas de color</figcaption>
+          </figure>
+          <figure class="photo" data-category="especial">
+            <img src="cherry.jpg" alt="Escultura de globos en forma de perrito rojo" loading="lazy" data-file="cherry">
+            <span class="tag">Diseño especial</span>
+            <figcaption>Detalles que sorprenden</figcaption>
+          </figure>
+          <figure class="photo" data-category="infantil">
+            <img src="princess.jpg" alt="Decoración de princesas con castillo rosa" loading="lazy" data-file="img/decoracion-3.jpg">
+            <span class="tag">Infantil</span>
+            <figcaption>Un mundo de fantasía</figcaption>
+          </figure>
+          <figure class="photo" data-category="infantil">
+            <img src="dino.jpg" alt="Decoración infantil de dinosaurio bebé y selva" loading="lazy" data-file="img/decoracion-4.jpg">
+            <span class="tag">Infantil</span>
+            <figcaption>Fiestas para recordar</figcaption>
+          </figure>
+          <figure class="photo" data-category="arcos">
+            <img src="entrada.jpg" alt="Decoración de fantasía en tonos lilas y azules con letrero Happy Birthday" loading="lazy" data-file="img/decoracion-5.jpg">
+            <span class="tag">Arcos y fondos</span>
+            <figcaption>Tu temática, tu estilo</figcaption>
+          </figure>
+          <figure class="photo" data-category="especial">
+            <img src="fruits.jpg" alt="Decoración tropical de frutas, sandía y piñas" loading="lazy" data-file="img/decoracion-6.jpg">
+            <span class="tag">Diseño especial</span>
+            <figcaption>Color en cada rincón</figcaption>
+          </figure>
+          <figure class="photo" data-category="infantil">
+            <img src="rumi.jpg" alt="Pared de césped artificial con globos rojos, verdes y letrero luminoso" loading="lazy" data-file="img/decoracion-7.jpg">
+            <span class="tag">Infantil</span>
+            <figcaption>Momentos mágicos</figcaption>
+          </figure>
+          <figure class="photo" data-category="especial">
+            <img src="rojo.jpg" alt="Arreglo de globos en forma de lazo rosa y azul" loading="lazy" data-file="img/decoracion-8.jpg">
+            <span class="tag">Diseño especial</span>
+            <figcaption>Creatividad con globos</figcaption>
+          </figure>
+          <figure class="photo" data-category="infantil">
+            <img src="lilo.jpg" alt="Decoración temática de Mario Bros con luces LED verdes" loading="lazy" data-file="img/decoracion-9.jpg">
+            <span class="tag">Infantil</span>
+            <figcaption>Una fiesta a tu manera</figcaption>
+          </figure>
+          <figure class="photo" data-category="infantil">
+            <img src="morada.jpg" alt="Decoración estilo vaquero en tonos pasteles con botas y sombrero" loading="lazy" data-file="img/decoracion-10.jpg">
+            <span class="tag">Infantil</span>
+            <figcaption>Pequeños grandes sueños</figcaption>
+          </figure>
+          <figure class="photo" data-category="arcos">
+            <img src="mickey.jpg" alt="Decoración inspirada en Paw Patrol multicolor" loading="lazy" data-file="img/decoracion-11.jpg">
+            <span class="tag">Arcos y fondos</span>
+            <figcaption>Un fondo espectacular</figcaption>
+          </figure>
+          <figure class="photo" data-category="arcos">
+            <img src="concha.jpg" alt="Decoración elegante con panel circular negro y globos rojos, verdes y amarillos" loading="lazy" data-file="img/decoracion-12.jpg">
+            <span class="tag">Arcos y fondos</span>
+            <figcaption>El toque final de tu evento</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Alquiler de Mobiliario -->
+    <section class="section rental" id="alquiler">
+      <div class="wrap">
+        <div class="rental-grid">
+          <div>
+            <span class="kicker" style="color: var(--gold-light);">Todo para tu evento</span>
+            <h2>Alquiler de mobiliario y estructuras</h2>
+            <p style="color: #ebd7e7;">Además de la decoración con globos, contamos con mobiliario y bases para ayudarte a armar el escenario que imaginas. Consulta disponibilidad y paquetes para tu fecha.</p>
+            <div class="rental-list">
+              <div class="rental-item">
+                <b>Mobiliario</b>
+                <small>Elementos para ambientar</small>
+              </div>
+              <div class="rental-item">
+                <b>Paneles y cilindros</b>
+                <small>Fondos y mesas de pastel</small>
+              </div>
+              <div class="rental-item">
+                <b>Estructuras</b>
+                <small>Aros y soportes metálicos</small>
+              </div>
+              <div class="rental-item">
+                <b>Asesoría</b>
+                <small>Combinación de piezas</small>
+              </div>
+            </div>
+            <a class="btn gold" style="display:inline-flex; width:auto;" href="https://wa.me/50764613202?text=Hola%20DM%20Party%2C%20quiero%20consultar%20por%20alquiler%20de%20mobiliario" target="_blank" rel="noopener">Consultar alquiler</a>
+          </div>
+          <div class="rental-media">
+            <!-- Banner vertical DM Party de alquiler de mobiliario -->
+            <img src="alquiler.jpg" alt="Alquiler de mobiliario">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Promociones -->
+    <section class="section promo-area" id="promos">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Ofertas especiales</span>
+          <h2>Promociones DM Party</h2>
+          <p>Descubre nuestros paquetes y promociones vigentes. Escríbenos para consultar disponibilidad.</p>
+        </div>
+
+        <div class="promo-tools" id="promoTools">
+          <h3>Administrar promociones</h3>
+          <p style="font-size:0.85rem; color:var(--muted); margin-top:-4px; margin-bottom:16px;">Aquí puedes publicar nuevas ofertas o cambiar tu contraseña de acceso.</p>
+          
+          <div style="margin-bottom:20px; padding-bottom:16px; border-bottom:1px solid var(--border);">
+            <button class="filter" id="changePassBtn" type="button">🔑 Cambiar contraseña de administración</button>
+          </div>
+
+          <form id="promoForm" class="form-grid">
+            <div class="field">
+              <label for="promoTitle">Nombre de la promoción *</label>
+              <input id="promoTitle" required maxlength="70" placeholder="Ej. Combo cumpleaños">
+            </div>
+            <div class="field">
+              <label for="promoBadge">Etiqueta</label>
+              <input id="promoBadge" maxlength="35" placeholder="Ej. Oferta del mes">
+            </div>
+            <div class="field full">
+              <label for="promoDesc">Descripción *</label>
+              <textarea id="promoDesc" required maxlength="260" placeholder="Describe qué incluye la promoción"></textarea>
+            </div>
+            <div class="field">
+              <label for="promoValidity">Válida hasta</label>
+              <input id="promoValidity" type="date">
+            </div>
+            <div class="field">
+              <label for="promoImage">Imagen (opcional)</label>
+              <input id="promoImage" type="file" accept="image/*">
+            </div>
+            <div class="field full">
+              <button class="btn" type="submit">Publicar promoción</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="promo-grid" id="promoGrid"></div>
+        <div class="promo-empty" id="promoEmpty">
+          <strong>Pronto tendremos nuevas promociones disponibles</strong><br>
+          <small>Vuelve a visitarnos o escríbenos por WhatsApp para cotizar tu evento.</small>
+        </div>
+        <div class="admin-row">
+          <button class="btn outline" id="adminBtn">⚙ Administrar promociones</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección de Reserva -->
+    <section class="section reserve-section" id="reservar">
+      <div class="wrap">
+        <div class="reserve-grid">
+          <div class="reserve-info">
+            <span class="kicker">Creado especialmente para ti</span>
+            <h2>Tu idea, nuestro toque de amor.</h2>
+            <p>Cada celebración tiene una historia diferente. Queremos que tu decoración refleje exactamente tu personalidad, tus sueños y la alegría de este momento.</p>
+            <p>Cuéntanos cómo lo imaginas en este formulario y lo enviaremos directo a nuestro WhatsApp para cotizarlo al instante.</p>
+            <ul class="reserve-features">
+              <li><span>✓</span> Diseños de globos personalizados.</li>
+              <li><span>✓</span> Alquiler de mobiliario y estructuras.</li>
+              <li><span>✓</span> Detalles únicos para cada evento.</li>
+            </ul>
+          </div>
+          
+          <div class="reserve-form-card">
+            <h3>Cuéntanos tu idea</h3>
+            <p>Completa estos datos para comenzar a cotizar tu fecha.</p>
+            
+            <form id="reserveForm" style="display:flex; flex-direction:column; gap:14px;">
+              <div class="field">
+                <label for="resName">NOMBRE COMPLETO *</label>
+                <input id="resName" required placeholder="Tu nombre">
+              </div>
+              <div class="field">
+                <label for="resService">SERVICIO DESEADO *</label>
+                <select id="resService" required>
+                  <option value="" disabled selected>Selecciona una opción</option>
+                  <option value="Decoración con globos">Decoración con globos</option>
+                  <option value="Alquiler de mobiliario">Alquiler de mobiliario</option>
+                  <option value="Combo (Globos + Mobiliario)">Combo (Globos + Mobiliario)</option>
+                  <option value="Asesoría de eventos">Asesoría de eventos</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="resColors">COLORES DESEADOS</label>
+                <input id="resColors" placeholder="Ej. Rosa, lila y dorado">
+              </div>
+              <div class="field">
+                <label for="resTheme">TEMÁTICA O MOTIVO</label>
+                <input id="resTheme" placeholder="Ej. Cumpleaños infantil, 15 años, minimalista">
+              </div>
+              <div class="field">
+                <label for="resDetails">DETALLES O MENSAJE</label>
+                <textarea id="resDetails" placeholder="¿Qué te gustaría que incluya?"></textarea>
+              </div>
+              <div class="field">
+                <label for="resDate">FECHA DEL EVENTO *</label>
+                <input id="resDate" type="date" required>
+              </div>
+              <button class="btn" type="submit" style="margin-top: 6px;">Enviar solicitud por WhatsApp</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacto -->
+    <section class="section contact" id="contacto">
+      <div class="wrap">
+        <span class="kicker" style="color: var(--gold-light);">Hablemos de tu próxima fiesta</span>
+        <h2>Contáctanos</h2>
+        <p>Estamos listos para ayudarte a decorar ese momento especial. Solicita información y aparta tu fecha con DM Party.</p>
+        <div class="contact-cards">
+          <a class="contact-card" href="https://wa.me/50764613202" target="_blank" rel="noopener">
+            <b>WhatsApp Directo</b>
+            <span>6461-3202</span>
+          </a>
+          <a class="contact-card" href="https://www.instagram.com/detallesbabypty/" target="_blank" rel="noopener">
+            <b>Instagram</b>
+            <span>@detallesbabypty</span>
+          </a>
+        </div>
+        <a class="btn gold" style="display:inline-flex; width:auto;" href="https://wa.me/50764613202?text=Hola%20DM%20Party%2C%20vengo%20desde%20su%20p%C3%A1gina%20web" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>DM Party · Decorando Momentos</strong><br>
+    Alquiler de mobiliario y decoración para fiestas.<br>
+    © <span id="year"></span> DM Party. Todos los derechos reservados.<br>
+    <button class="admin-link" id="adminFooter">Acceso de administración</button>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const $ = s => document.querySelector(s);
+    $('#year').textContent = new Date().getFullYear();
+
+    $('#menuBtn').addEventListener('click', () => $('#navLinks').classList.toggle('open'));
+    document.querySelectorAll('#navLinks a').forEach(a => a.addEventListener('click', () => $('#navLinks').classList.remove('open')));
+
+    $('#filters').addEventListener('click', e => {
+      const b = e.target.closest('button[data-filter]');
+      if (!b) return;
+      document.querySelectorAll('.filter').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      document.querySelectorAll('.photo').forEach(p => {
+        p.hidden = b.dataset.filter !== 'all' && p.dataset.category !== b.dataset.filter;
+      });
+    });
+
+    $('#reserveForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = $('#resName').value.trim();
+      const service = $('#resService').value;
+      const colors = $('#resColors').value.trim() || 'No especificados';
+      const theme = $('#resTheme').value.trim() || 'No especificada';
+      const details = $('#resDetails').value.trim() || 'Ninguno';
+      const date = $('#resDate').value;
+
+      const texto = `Hola DM Party, quiero cotizar una decoración/mobiliario con los siguientes datos:%0A%0A*Nombre:* ${encodeURIComponent(name)}%0A*Servicio:* ${encodeURIComponent(service)}%0A*Colores:* ${encodeURIComponent(colors)}%0A*Temática:* ${encodeURIComponent(theme)}%0A*Detalles:* ${encodeURIComponent(details)}%0A*Fecha del evento:* ${encodeURIComponent(date)}`;
+      
+      window.open(`https://wa.me/50764613202?text=${texto}`, '_blank');
+    });
+
+    document.querySelectorAll('img[data-file]').forEach(img => {
+      img.addEventListener('error', function() {
+        const box = document.createElement('div');
+        box.className = 'img-fallback';
+        box.innerHTML = `<span>Falta guardar la imagen:</span><code style="margin-top:4px;color:#D92672">${this.dataset.file}</code>`;
+        this.replaceWith(box);
+      });
+    });
+
+    function toast(msg) {
+      const t = $('#toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      setTimeout(() => t.style.display = 'none', 2800);
+    }
+
+    const STORE_PROMOS = 'dmPartyPromosV1';
+    const STORE_PASS = 'dmPartyPassV1';
+
+    function getPassword() {
+      return localStorage.getItem(STORE_PASS) || 'DMParty2026';
+    }
+
+    function getPromos() {
+      try { return JSON.parse(localStorage.getItem(STORE_PROMOS) || '[]'); } catch { return []; }
+    }
+    function savePromos(p) {
+      localStorage.setItem(STORE_PROMOS, JSON.stringify(p));
+    }
+
+    function renderPromos() {
+      const list = getPromos(), grid = $('#promoGrid');
+      grid.innerHTML = '';
+      $('#promoEmpty').style.display = list.length ? 'none' : 'block';
+      list.forEach((p, i) => {
+        const card = document.createElement('article');
+        card.className = 'promo-card';
+        if (p.image) {
+          const img = document.createElement('img');
+          img.src = p.image;
+          img.alt = 'Imagen de ' + p.title;
+          card.appendChild(img);
+        }
+        const body = document.createElement('div');
+        body.className = 'promo-body';
+        const badge = document.createElement('div');
+        badge.className = 'discount';
+        badge.textContent = p.badge || 'Promoción DM Party';
+        const title = document.createElement('h3');
+        title.textContent = p.title;
+        const desc = document.createElement('p');
+        desc.textContent = p.desc;
+        const valid = document.createElement('small');
+        valid.style.color = 'var(--muted)';
+        valid.textContent = p.valid ? 'Válida hasta: ' + p.valid : 'Consulta vigencia por WhatsApp';
+        const link = document.createElement('a');
+        link.className = 'btn';
+        link.style.marginTop = '14px';
+        link.href = 'https://wa.me/50764613202?text=' + encodeURIComponent('Hola DM Party, deseo información sobre la promoción: ' + p.title);
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.textContent = 'Consultar promoción';
+        body.append(badge, title, desc, valid, link);
+
+        if (adminMode) {
+          const del = document.createElement('button');
+          del.className = 'filter';
+          del.style.marginTop = '10px';
+          del.textContent = 'Eliminar';
+          del.addEventListener('click', () => {
+            if (confirm('¿Eliminar esta promoción?')) {
+              const arr = getPromos();
+              arr.splice(i, 1);
+              savePromos(arr);
+              renderPromos();
+            }
+          });
+          body.appendChild(del);
+        }
+        card.appendChild(body);
+        grid.appendChild(card);
+      });
+    }
+
+    let adminMode = false;
+    function adminLogin() {
+      if (adminMode) {
+        adminMode = false;
+        $('#promoTools').classList.remove('show');
+        renderPromos();
+        toast('Modo administración cerrado');
+        return;
+      }
+      const pass = prompt('Contraseña de administración:');
+      if (pass === getPassword()) {
+        adminMode = true;
+        $('#promoTools').classList.add('show');
+        renderPromos();
+        toast('Modo administración activado');
+      } else if (pass !== null) {
+        toast('Contraseña incorrecta');
+      }
+    }
+
+    $('#adminBtn').addEventListener('click', adminLogin);
+    $('#adminFooter').addEventListener('click', adminLogin);
+
+    $('#changePassBtn').addEventListener('click', () => {
+      const actual = prompt('Ingresa tu contraseña actual:');
+      if (actual === getPassword()) {
+        const nueva = prompt('Ingresa tu nueva contraseña de administración:');
+        if (nueva && nueva.trim().length >= 4) {
+          localStorage.setItem(STORE_PASS, nueva.trim());
+          toast('¡Contraseña actualizada con éxito!');
+        } else if (nueva !== null) {
+          toast('La contraseña debe tener al menos 4 caracteres.');
+        }
+      } else if (actual !== null) {
+        toast('Contraseña actual incorrecta.');
+      }
+    });
+
+    $('#promoForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const title = $('#promoTitle').value.trim(), desc = $('#promoDesc').value.trim();
+      if (!title || !desc) return;
+      let image = '';
+      const file = $('#promoImage').files[0];
+      if (file) {
+        if (file.size > 1200000) {
+          toast('La imagen debe pesar menos de 1.2 MB');
+          return;
+        }
+        image = await new Promise((resolve, reject) => {
+          const r = new FileReader();
+          r.onload = () => resolve(r.result);
+          r.onerror = reject;
+          r.readAsDataURL(file);
+        });
+      }
+      const promos = getPromos();
+      promos.unshift({ title, desc, badge: $('#promoBadge').value.trim(), valid: $('#promoValidity').value, image });
+      try {
+        savePromos(promos);
+        $('#promoForm').reset();
+        renderPromos();
+        toast('¡Promoción publicada!');
+      } catch (err) {
+        toast('No se pudo guardar. Prueba con una imagen más pequeña.');
+      }
+    });
+
+    renderPromos();
+  </script>
+</body>
+</html>
